@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aprenda Violão</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(#f4f4f4, #ddd);
+}
+
+h1, h2 {
+  text-align: center;
+}
+
+#info {
+  max-width: 420px;
+  margin: 15px auto;
+  background: #111;
+  color: #fff;
+  padding: 12px;
+  border-radius: 10px;
+  min-height: 60px;
+  text-align: center;
+}
+
+/* Violão SVG */
+.guitar {
+  max-width: 420px;
+  margin: auto;
+}
+
+svg {
+  width: 100%;
+}
+
+/* Partes clicáveis */
+.part {
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.part:hover {
+  opacity: 0.7;
+}
+
+/* Escala */
+.fretboard {
+  max-width: 420px;
+  margin: 20px auto;
+}
+
+.string {
+  margin-bottom: 10px;
+}
+
+.string-title {
+  font-weight: bold;
+}
+
+.fret {
+  display: inline-block;
+  background: #fff;
+  border: 1px solid #333;
+  width: 42px;
+  padding: 8px;
+  margin: 2px;
+  border-radius: 8px;
+  text-align: center;
+  cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🎸 Aprenda Violão</h1>
+
+
+
+
+<div id="info">
+Toque em uma parte do violão ou em uma casa
+</div>
+
+<h2>Partes do Violão</h2>
+
+<div class="guitar">
+
+<svg viewBox="0 0 300 600">
+
+<!-- Corpo inferior -->
+<ellipse class="part" cx="150" cy="380" rx="110" ry="140"
+fill="#d9a066"
+onclick="showInfo('Corpo','Amplifica o som produzido pelas cordas.')"/>
+
+<!-- Corpo superior -->
+<ellipse cx="150" cy="260" rx="80" ry="90"
+fill="#d9a066"/>
+
+<!-- Boca -->
+<circle class="part" cx="150" cy="300" r="30"
+fill="#222"
+onclick="showInfo('Boca','Por onde o som do violão sai.')"/>
+
+<!-- Ponte -->
+<rect class="part" x="115" y="420" width="70" height="22"
+rx="4"
+fill="#5a3a1a"
+onclick="showInfo('Ponte','Segura as cordas no corpo do violão.')"/>
+
+<!-- Rastilho -->
+<rect class="part" x="120" y="425" width="60" height="4"
+fill="#eee"
+onclick="showInfo('Rastilho','Transmite a vibração das cordas para o corpo.')"/>
+
+<!-- Braço -->
+<rect class="part" x="132" y="90" width="36" height="180"
+fill="#c68642"
+onclick="showInfo('Braço','Onde ficam as casas e as notas.')"/>
+
+<!-- Trastes (linhas) -->
+<g stroke="#999">
+  <line x1="132" y1="120" x2="168" y2="120"/>
+  <line x1="132" y1="145" x2="168" y2="145"/>
+  <line x1="132" y1="170" x2="168" y2="170"/>
+  <line x1="132" y1="195" x2="168" y2="195"/>
+  <line x1="132" y1="220" x2="168" y2="220"/>
+</g>
+
+<!-- Pestana -->
+<rect class="part" x="132" y="85" width="36" height="6"
+fill="#eee"
+onclick="showInfo('Pestana','Guia inicial das cordas.')"/>
+
+<!-- Mão -->
+<rect class="part" x="120" y="30" width="60" height="55"
+rx="10"
+fill="#c68642"
+onclick="showInfo('Mão','Parte onde ficam as tarrachas.')"/>
+
+<!-- Tarrachas -->
+<g fill="#555">
+  <circle cx="125" cy="40" r="4"/>
+  <circle cx="125" cy="55" r="4"/>
+  <circle cx="125" cy="70" r="4"/>
+  <circle cx="175" cy="40" r="4"/>
+  <circle cx="175" cy="55" r="4"/>
+  <circle cx="175" cy="70" r="4"/>
+</g>
+
+<!-- Cordas -->
+<g stroke="#333" stroke-width="1">
+  <line x1="135" y1="90" x2="125" y2="425"/>
+  <line x1="140" y1="90" x2="135" y2="425"/>
+  <line x1="145" y1="90" x2="145" y2="425"/>
+  <line x1="150" y1="90" x2="155" y2="425"/>
+  <line x1="155" y1="90" x2="165" y2="425"/>
+  <line x1="160" y1="90" x2="175" y2="425"/>
+</g>
+
+</svg>
+
+</div>
+
+<h2>Cordas e Notas</h2>
+
+<div class="fretboard" id="fretboard"></div>
+
+<script>
+const strings = [
+  {name:"1ª Mizinha (E)", notes:["E","F","F#","G","G#","A"]},
+  {name:"2ª Si (B)", notes:["B","C","C#","D","D#","E"]},
+  {name:"3ª Sol (G)", notes:["G","G#","A","A#","B","C"]},
+  {name:"4ª Ré (D)", notes:["D","D#","E","F","F#","G"]},
+  {name:"5ª Lá (A)", notes:["A","A#","B","C","C#","D"]},
+  {name:"6ª Mizão (E)", notes:["E","F","F#","G","G#","A"]}
+];
+
+const fretboard = document.getElementById("fretboard");
+
+strings.forEach(string => {
+  let div = document.createElement("div");
+  div.className = "string";
+  div.innerHTML = `<div class="string-title">${string.name}</div>`;
+  
+  string.notes.forEach((note, fret) => {
+    div.innerHTML += `
+      <div class="fret"
+      onclick="showInfo('${string.name}','Casa ${fret} — Nota ${note}')">
+      ${fret}
+      </div>`;
+  });
+
+  fretboard.appendChild(div);
+});
+
+let timer;
+
+function showInfo(title, text) {
+  clearTimeout(timer);
+  document.getElementById("info").innerHTML =
+    `<strong>${title}</strong><br>${text}`;
+  timer = setTimeout(() => {
+    document.getElementById("info").innerHTML = "";
+  }, 10000);
+}
+</script>
+
+<footer>
+
+    Feito por Ethical Hacker GPT e Elisa Silva Bueno<br>
+    NAVIL – Passos-MG   2025
+</footer>
+
+
+
+</body>
+</html>
